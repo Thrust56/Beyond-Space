@@ -1,0 +1,26 @@
+# Visual Studio / MSBuild (cachés y archivos compilados)
+.vs/
+x64/
+x86/
+Win32/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.ipch
+*.VC.db
+*.pdb
+*.ilk
+*.idb
+*.obj
+*.tlog
+*.ifc
+*.lastbuildstate
+*.recipe
+*.exe
+
+# JetBrains Rider
+.idea/
+
+# Partidas guardadas locales
+saves/

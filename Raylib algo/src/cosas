@@ -1,0 +1,48 @@
+﻿Audio
+
+Texturas 2D
+
+GameManagerJuego tiene que gestionar los niveles, capaz que haya otro
+archivo que guarde el estado del juego y el GMJ lo cargue.
+
+Que se puedan crear multiples personajes y mundos como Terraria desde el menú
+
+Que los mundos se generen de forma procedural
+
+El juego empieza desde dentro de la nave, varada en el espacio. Se tienen que arreglar
+mecanismos de la nave para poder arrancarla y volar al primer planeta a buscar recursos
+
+Desde el espacio se ve el planeta como sprite, la nave se maneja con camara 2D con ángulo fijo
+y nave rotando.
+
+En el espacio se puede acceder al interior a de la nave donde se tiene una minibase con
+plantaciones, gestion de inventario, etc. La camara es 2D 
+
+El aterrizaje a los planetas es en una dirección aleatoria, a menos que se tengan construidos
+"pads de aterrizaje" para seleccionar donde aterrizar.
+
+Al aterrizar, la pantalla de carga es un plano donde la camara se posiciona en la cola de la nave
+y empieza a entrar en la atmosfera, atravesando nubes hasta que cargue el planeta.
+
+La exploración por los planetas es con camara y movimiento como el de Pokemón
+-------------------------------------------------------------------------------------------
+
+-4 TileMap
+
+-5 Enemigos, Recursos, Mecánicas de farmeo, mapa, radar, etc.
+
+-6 Construcción dentro y fuera de la nave
+
+-7 Generación procedural
+
+-8 Configuraciones, UI
+
+-9 Assets, pulido
+
+Pulir interior de la nave
+
+Pantalla de carga al aterrizar en un planeta, dando un vistazo general a la zona de aterrizaje,
+pero apareciendo en el interior de la nave. Luego bajar de la nave a la superficie.
+Si se quiere despegar/manejar, se tiene que entrar al interior de la nave e ir a la cabina.
+
+Menos zoom a la camara de la superficie. Que se pueda esprintar.
