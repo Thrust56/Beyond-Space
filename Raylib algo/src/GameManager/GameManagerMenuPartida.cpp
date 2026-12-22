@@ -114,7 +114,7 @@ std::unique_ptr<GameManager> GameManagerMenuPartida::actualizar()
     return nullptr;
 }
 
-void GameManagerMenuPartida::dibujar() const
+void GameManagerMenuPartida::dibujar(const TextureManager& texturas) const
 {
     ClearBackground(BLACK);
 

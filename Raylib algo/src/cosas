@@ -33,11 +33,16 @@ La exploración por los planetas es con camara y movimiento como el de Pokemón
 
 -6 Construcción dentro y fuera de la nave
 
--7 Generación procedural
+-7 Generación procedural: pulir la generación e incluir recursos; diferentes variantes de tiles
+para diferentes tipos de planeta según la temperatura, altura, etc.
 
 -8 Configuraciones, UI
 
--9 Assets, pulido
+-9 Assets, pulido: tiles, musica, sfx, etc.
+
+
+
+Terminar de implementar TileMap: implementación del autotile; tiling en la nave
 
 Pulir interior de la nave
 

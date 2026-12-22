@@ -106,7 +106,7 @@ namespace
     }
 }
 
-void GameManagerEspacio::dibujar() const
+void GameManagerEspacio::dibujar(const TextureManager& texturas) const
 {
     ClearBackground(Color{5, 6, 15, 255});
 

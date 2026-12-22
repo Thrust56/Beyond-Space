@@ -6,6 +6,7 @@
 #include "GameManagerMenu.h"
 #include "GameManagerNave.h"
 #include "../Estado/Guardado.h"
+#include "../Texturas/TextureManager.h"
 
 GameManagerPlaneta::GameManagerPlaneta(EstadoPartida e)
     : estado(std::move(e)),
@@ -68,7 +69,7 @@ std::unique_ptr<GameManager> GameManagerPlaneta::actualizar()
     return nullptr;
 }
 
-void GameManagerPlaneta::dibujar() const
+void GameManagerPlaneta::dibujar(const TextureManager& texturas) const
 {
     ClearBackground(BLACK);
 
@@ -77,7 +78,7 @@ void GameManagerPlaneta::dibujar() const
     const Vector2 b = GetScreenToWorld2D(Vector2{ScreenWidth, ScreenHeight}, camara);
 
     BeginMode2D(camara);
-    superficie.dibujar(Rectangle{a.x, a.y, b.x - a.x, b.y - a.y});
+    superficie.dibujar(Rectangle{a.x, a.y, b.x - a.x, b.y - a.y}, texturas.getAltas());
 
     // La nave aterrizada (provisorio)
     DrawRectangle(estado.celdaAterrizaje.x * TAM_TILE + 4, estado.celdaAterrizaje.y * TAM_TILE + 4,

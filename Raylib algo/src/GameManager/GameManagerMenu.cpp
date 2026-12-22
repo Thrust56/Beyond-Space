@@ -34,7 +34,7 @@ std::unique_ptr<GameManager> GameManagerMenu::actualizar()
     return std::move(this->siguiente);
 }
 
-void GameManagerMenu::dibujar() const
+void GameManagerMenu::dibujar(const TextureManager& texturas) const
 {
     ClearBackground(BLACK);
     

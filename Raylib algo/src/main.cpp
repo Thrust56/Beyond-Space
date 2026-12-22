@@ -1,11 +1,15 @@
 ﻿#include <raylib.h>
 #include "GameManager/GameManager.h"
 #include "GameManager/GameManagerMenu.h"
+#include "Texturas/TextureManager.h"
+
 
 int main()
 {
-    InitWindow(ScreenWidth, ScreenHeight, "guego");
+    InitWindow(static_cast<int>(ScreenWidth), static_cast<int>(ScreenHeight), "Beyond Space");
     SetTargetFPS(60);
+    
+    const TextureManager texturas;
     
     std::unique_ptr<GameManager> manager = std::make_unique<GameManagerMenu>();
     
@@ -19,7 +23,7 @@ int main()
         
         BeginDrawing();
         
-        manager->dibujar();
+        manager->dibujar(texturas);
         
         EndDrawing();
     }

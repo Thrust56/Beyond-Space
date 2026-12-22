@@ -26,5 +26,5 @@ public:
     explicit GameManagerNave(EstadoPartida e);
 
     std::unique_ptr<GameManager> actualizar() override;
-    void dibujar() const override;
+    void dibujar(const TextureManager& texturas) const override;
 };

@@ -8,11 +8,12 @@ namespace
     constexpr int CANTIDAD = 7;
 
     // El orden es el del enum TipoTile.
+    // Poner el origen de cada textura a partir del atlas_tiles.png
     const DefTile TABLA[CANTIDAD] = {
-        /* Pasto  */ { false, true,  Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {90, 160, 70, 255}   },
-        /* Tierra */ { false, true,  Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {140, 100, 60, 255}  },
-        /* Agua   */ { false, false, Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {50, 110, 200, 255}  },
-        /* Roca   */ { true,  false, Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {110, 110, 115, 255} },
+        /* Pasto  */ { false, true,  Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 128, 128}, {90, 160, 70, 255}   },
+        /* Tierra */ { false, true,  Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {128, 0, 128, 128}, {140, 100, 60, 255}  },
+        /* Agua   */ { false, false, Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {384, 0, 128, 128}, {50, 110, 200, 255}  },
+        /* Roca   */ { true,  false, Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {256, 0, 128, 128}, {110, 110, 115, 255} },
         /* Aire   */ { false, true,  Ambito::Nave      , 0, ModoSprite::Fijo,      1, 0.0f, {0, 0, 0, 0}, {0, 0, 0, 0}         },
         /* Pared  */ { true,  false, Ambito::Nave      , 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {100, 105, 120, 255} },
         /* Piso   */ { true,  false, Ambito::Nave      , 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {120, 125, 140, 255} },

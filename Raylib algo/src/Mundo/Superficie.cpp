@@ -5,6 +5,7 @@
 #include <cstdlib>
 
 #include "Semilla.h"
+#include "../Tile/Autotile.h"
 
 namespace // Namespace para el ruido y la generación de la superficie de los planetas
 {
@@ -220,7 +221,7 @@ std::vector<CambioTile> Superficie::getCambios() const
 }
 
 // Dibuja la superficie del planeta (solo lo que entra en 'vista').
-void Superficie::dibujar(Rectangle vista) const
+void Superficie::dibujar(Rectangle vista, const AtlasTiles* atlas) const
 {
     const int x0 = std::max(0, (int)std::floor(vista.x / TAM_TILE));
     const int y0 = std::max(0, (int)std::floor(vista.y / TAM_TILE));
@@ -229,5 +230,15 @@ void Superficie::dibujar(Rectangle vista) const
 
     for (int y = y0; y <= y1; y++)
         for (int x = x0; x <= x1; x++)
-            dibujarTile(tipoEn(Celda{x, y}), x * TAM_TILE, y * TAM_TILE);
+        {
+            const TipoTile tileActual = tipoEn(Celda{x, y});
+
+            const unsigned char mascara = mascara4(
+                  esMismoTipo(*this, Celda{x,     y - 1}, tileActual),   // Norte
+                  esMismoTipo(*this, Celda{x + 1, y    }, tileActual),   // Este
+                  esMismoTipo(*this, Celda{x,     y + 1}, tileActual),   // Sur
+                esMismoTipo(*this, Celda{x - 1, y    }, tileActual));  // Oeste
+
+            dibujarTile(tileActual, x * TAM_TILE, y * TAM_TILE, atlas, mascara);
+        }
 }

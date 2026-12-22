@@ -93,7 +93,7 @@ std::unique_ptr<GameManager> GameManagerNave::actualizar()
     return nullptr;
 }
 
-void GameManagerNave::dibujar() const
+void GameManagerNave::dibujar(const TextureManager& texturas) const
 {
     ClearBackground(BLACK);
 

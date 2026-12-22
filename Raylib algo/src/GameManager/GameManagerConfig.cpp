@@ -28,7 +28,7 @@ std::unique_ptr<GameManager> GameManagerConfig::actualizar()
     return std::move(this->siguiente);
 }
 
-void GameManagerConfig::dibujar() const
+void GameManagerConfig::dibujar(const TextureManager& texturas) const
 {
     ClearBackground(DARKGRAY);
     
