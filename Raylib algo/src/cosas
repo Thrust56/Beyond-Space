@@ -40,10 +40,6 @@ para diferentes tipos de planeta según la temperatura, altura, etc.
 
 -9 Assets, pulido: tiles, musica, sfx, etc.
 
-
-
-Terminar de implementar TileMap: implementación del autotile; tiling en la nave
-
 Pulir interior de la nave
 
 Pantalla de carga al aterrizar en un planeta, dando un vistazo general a la zona de aterrizaje,

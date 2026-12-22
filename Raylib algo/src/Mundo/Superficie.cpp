@@ -220,6 +220,16 @@ std::vector<CambioTile> Superficie::getCambios() const
     return lista;
 }
 
+unsigned char Superficie::mascaraEn(Celda c) const
+{
+    const TipoTile t = tipoEn(c);
+    auto conecta = [&](int dx, int dy) {
+        const Celda v{c.x + dx, c.y + dy};
+        return enLimites(v) && seConectan(t, tipoEn(v));
+    };
+    return mascara4(conecta(0, -1), conecta(1, 0), conecta(0, 1), conecta(-1, 0));   // N, E, S, O
+}
+
 // Dibuja la superficie del planeta (solo lo que entra en 'vista').
 void Superficie::dibujar(Rectangle vista, const AtlasTiles* atlas) const
 {
@@ -231,13 +241,8 @@ void Superficie::dibujar(Rectangle vista, const AtlasTiles* atlas) const
     for (int y = y0; y <= y1; y++)
         for (int x = x0; x <= x1; x++)
         {
+            const unsigned char mascara = mascaraEn(Celda{x, y});
             const TipoTile tileActual = tipoEn(Celda{x, y});
-
-            const unsigned char mascara = mascara4(
-                  esMismoTipo(*this, Celda{x,     y - 1}, tileActual),   // Norte
-                  esMismoTipo(*this, Celda{x + 1, y    }, tileActual),   // Este
-                  esMismoTipo(*this, Celda{x,     y + 1}, tileActual),   // Sur
-                esMismoTipo(*this, Celda{x - 1, y    }, tileActual));  // Oeste
 
             dibujarTile(tileActual, x * TAM_TILE, y * TAM_TILE, atlas, mascara);
         }

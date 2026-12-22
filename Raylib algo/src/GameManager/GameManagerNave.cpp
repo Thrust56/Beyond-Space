@@ -4,6 +4,7 @@
 #include "GameManagerMenu.h"
 #include "GameManagerPlaneta.h"
 #include "../Estado/Guardado.h"
+#include "../Texturas/TextureManager.h"
 
 namespace
 {
@@ -98,7 +99,7 @@ void GameManagerNave::dibujar(const TextureManager& texturas) const
     ClearBackground(BLACK);
 
     BeginMode2D(camara);
-    interior.dibujar(puertaHabilitada());
+    interior.dibujar(puertaHabilitada(), texturas.getAltas());
     DrawRectangleRec(movimiento.getCaja(), YELLOW);
     EndMode2D();
 

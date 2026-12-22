@@ -1,11 +1,4 @@
 ﻿#include "Autotile.h"
-#include "../Mundo/Superficie.h"
-
-bool esMismoTipo(const Superficie& sup, Celda vecino, TipoTile tipo)
-{
-    if (!sup.enLimites(vecino)) return true;
-    return sup.tipoEn(vecino) == tipo;
-}
 
 unsigned char mascara4(bool n, bool e, bool s, bool o)
 {

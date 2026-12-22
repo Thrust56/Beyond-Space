@@ -48,6 +48,7 @@ public:
     bool modificar(Celda c, TipoTile nuevo);
     std::vector<CambioTile> getCambios() const;   // ordenados, para guardar
 
+    unsigned char mascaraEn(Celda c) const;
     void dibujar(Rectangle vista, const AtlasTiles* atlas) const;     // solo los tiles dentro de 'vista' (coordenadas del mundo)
 
     int chunksCargados() const { return (int)chunks.size(); }

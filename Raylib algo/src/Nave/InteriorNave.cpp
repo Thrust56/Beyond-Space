@@ -1,5 +1,5 @@
 ﻿#include "InteriorNave.h"
-
+#include "../Tile/Autotile.h"
 #include <cstring>
 
 namespace
@@ -97,13 +97,28 @@ Vector2 InteriorNave::salidaPuerta() const
     return Vector2{puerta.x + puerta.width / 2, (alto - 1) * (float)TAM_TILE};
 }
 
-void InteriorNave::dibujar(bool puertaHabilitada) const
+unsigned char InteriorNave::mascaraEn(Celda c) const
+{
+    const TipoTile t = tipoEn(c);
+    auto conecta = [&](int dx, int dy) {
+        const Celda v{c.x + dx, c.y + dy};
+        return enLimites(v) && seConectan(t, tipoEn(v));
+    };
+    return mascara4(conecta(0, -1), conecta(1, 0), conecta(0, 1), conecta(-1, 0));
+}
+
+void InteriorNave::dibujar(bool puertaHabilitada, const AtlasTiles* atlas) const
 {
     ClearBackground(Color{25, 28, 38, 255});
-
+    
     for (int y = 0; y < alto; y++)
         for (int x = 0; x < ancho; x++)
-            dibujarTile(actual[y * ancho + x], x * TAM_TILE, y * TAM_TILE);
+        {
+            const TipoTile tileActual = tipoEn(Celda{x, y});
+            const unsigned char mascara = mascaraEn(Celda{x, y});
+            
+            dibujarTile(actual[y * ancho + x], x * TAM_TILE, y * TAM_TILE, atlas, mascara);
+        }
 
     // Puerta: marco oscuro y hoja verde (habilitada) o gris (bloqueada)
     DrawRectangleRec(puerta, Color{50, 55, 65, 255});

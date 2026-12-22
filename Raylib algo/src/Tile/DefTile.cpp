@@ -15,8 +15,8 @@ namespace
         /* Agua   */ { false, false, Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {384, 0, 128, 128}, {50, 110, 200, 255}  },
         /* Roca   */ { true,  false, Ambito::Superficie, 0, ModoSprite::Autotile4, 1, 0.0f, {256, 0, 128, 128}, {110, 110, 115, 255} },
         /* Aire   */ { false, true,  Ambito::Nave      , 0, ModoSprite::Fijo,      1, 0.0f, {0, 0, 0, 0}, {0, 0, 0, 0}         },
-        /* Pared  */ { true,  false, Ambito::Nave      , 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {100, 105, 120, 255} },
-        /* Piso   */ { true,  false, Ambito::Nave      , 0, ModoSprite::Autotile4, 1, 0.0f, {0, 0, 0, 0}, {120, 125, 140, 255} },
+        /* Pared  */ { true,  false, Ambito::Nave      , 0, ModoSprite::Autotile4, 1, 0.0f, {0, 128, 128, 128}, {100, 105, 120, 255} },
+        /* Piso   */ { true,  false, Ambito::Nave      , 0, ModoSprite::Fijo,      1, 0.0f, {0, 0, 0, 0}, {120, 125, 140, 255} },
     };
 
     static_assert(CANTIDAD == static_cast<int>(TipoTile::Piso) + 1,

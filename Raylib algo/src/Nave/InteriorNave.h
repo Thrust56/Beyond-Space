@@ -43,6 +43,7 @@ public:
     Vector2 puntoInicio() const;    // al empezar una partida
     Vector2 salidaPuerta() const;   // al volver a entrar desde el planeta: junto a la puerta
 
-    // puertaHabilitada: verde si se puede salir (nave aterrizada), gris si no
-    void dibujar(bool puertaHabilitada) const;
+    
+    unsigned char mascaraEn(Celda c) const;
+    void dibujar(bool puertaHabilitada, const AtlasTiles* atlas) const;
 };
